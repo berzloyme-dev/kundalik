@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="uz">
+<head>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Task</title>
+
+    <link rel="stylesheet" href="{% static 'main.css' %}">
+</head>
+<body>
+
+<div class="edit-wrapper">
+
+    <form method="POST" class="edit-card">
+        {% csrf_token %}
+
+        <h1>Edit Task</h1>
+
+        <label>Sarlavha nomi</label>
+        <input type="text"
+               name="title"
+               value="{{ task.title }}"
+               placeholder="Sarlavha...">
+
+        <label>Tafsilot</label>
+        <input type="text"
+               name="details"
+               value="{{ task.details }}"
+               placeholder="Batafsil...">
+
+        <label>Status</label>
+        <select name="status">
+
+            <option value="BAJARILISHI KUTULMOQDA"
+            {% if task.status == "BAJARILISHI KUTULMOQDA" %}selected{% endif %}>
+                BAJARILISHI KUTULMOQDA
+            </option>
+
+            <option value="JARAYONDA"
+            {% if task.status == "JARAYONDA" %}selected{% endif %}>
+                JARAYONDA
+            </option>
+
+            <option value="BAJARILDI"
+            {% if task.status == "BAJARILDI" %}selected{% endif %}>
+                BAJARILDI
+            </option>
+
+        </select>
+
+        <div class="btn-group">
+            <button type="submit" class="btn save">
+                Saqlash
+            </button>
+
+            <a href="{% url 'home' %}" class="btn cancel">
+                Bekor qilish
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

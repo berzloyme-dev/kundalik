@@ -1,0 +1,257 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#141e30,#243b55);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:40px;
+    color:white;
+}
+
+/* CONTAINER */
+
+.container{
+    width:900px;
+}
+
+/* HEADER */
+
+.head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.user-box{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logout{
+    text-decoration:none;
+    padding:8px 14px;
+    border-radius:10px;
+    background:linear-gradient(45deg,#ff416c,#ff4b2b);
+    color:white;
+}
+
+/* ADD TASK */
+
+.task-add{
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+    padding:20px;
+    border-radius:20px;
+    margin-bottom:25px;
+}
+
+.form-row{
+    display:flex;
+    gap:10px;
+    margin-bottom:10px;
+}
+
+input{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:rgba(255,255,255,0.1);
+    color:white;
+}
+
+/* selectni alohida qilamiz */
+select{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#1e293b;
+    color:white;
+}
+
+
+button{
+    padding:12px 18px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    color:white;
+    cursor:pointer;
+}
+
+/* TASK CARD */
+
+.task-card{
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+    padding:20px;
+    border-radius:18px;
+    margin-bottom:15px;
+    transition:.3s;
+}
+
+.task-card:hover{
+    transform:translateY(-5px);
+}
+
+.task-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.task-actions{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+/* STATUS */
+
+.pending{
+    background:gray;
+    padding:6px 10px;
+    border-radius:8px;
+}
+
+.progress{
+    background:orange;
+    padding:6px 10px;
+    border-radius:8px;
+}
+
+.done{
+    background:limegreen;
+    padding:6px 10px;
+    border-radius:8px;
+}
+
+/* BUTTONS */
+
+.edit{
+    text-decoration:none;
+    padding:6px 10px;
+    border-radius:8px;
+    background:#00c896;
+    color:white;
+}
+
+.delete{
+    background:#ff4d6d;
+}
+
+/* DETAILS */
+
+.details{
+    margin-top:10px;
+    opacity:.8;
+}
+/* ===== SELECT FIX ===== */
+
+select{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+
+    background:#1e293b; /* MUHIM */
+    color:white;
+
+    appearance:none;
+}
+
+/* Dropdown ichidagi optionlar */
+select option{
+    background:#0f172a;
+    color:white;
+}
+/* ===============================
+📱 TELEFON RESPONSIVE
+=============================== */
+
+@media (max-width:768px){
+
+body{
+    padding:15px;
+}
+
+/* container full width */
+.container{
+    width:100%;
+}
+
+/* HEADER ustma-ust */
+.head{
+    flex-direction:column;
+    gap:15px;
+    text-align:center;
+}
+
+/* user box ham pastga tushadi */
+.user-box{
+    flex-direction:column;
+}
+
+/* form yonma-yon emas */
+.form-row{
+    flex-direction:column;
+}
+
+/* task top ham column */
+.task-top{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:10px;
+}
+
+/* actionlar pastga tushadi */
+.task-actions{
+    flex-direction:column;
+    width:100%;
+}
+
+/* buttonlar full width */
+button,
+.edit,
+.delete{
+    width:100%;
+    text-align:center;
+}
+
+/* hoverni o‘chir (telefonlarda hover yo‘q) */
+.task-card:hover{
+    transform:none;
+}
+
+}
+/* ===============================
+📱 SMALL PHONES
+=============================== */
+
+@media (max-width:480px){
+
+h1{
+    font-size:22px;
+}
+
+.task-add,
+.task-card{
+    padding:15px;
+}
+
+/* input kattaroq – barmoq uchun */
+input,
+select{
+    padding:14px;
+}
+
+}

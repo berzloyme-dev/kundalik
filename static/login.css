@@ -1,0 +1,98 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:linear-gradient(135deg,#141e30,#243b55);
+}
+
+/* GLASS CARD */
+
+.login-box{
+    width:340px;
+    padding:40px;
+    border-radius:20px;
+
+    backdrop-filter:blur(20px);
+    background:rgba(255,255,255,0.05);
+
+    box-shadow:0 0 40px rgba(0,0,0,.6);
+}
+
+/* TITLE */
+
+h1{
+    color:white;
+    text-align:center;
+    margin-bottom:25px;
+}
+
+/* INPUT */
+
+input{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+
+    border:none;
+    border-radius:12px;
+
+    background:rgba(255,255,255,0.1);
+    color:white;
+    font-size:15px;
+}
+
+input::placeholder{
+    color:rgba(255,255,255,0.6);
+}
+
+/* FOCUS EFFECT 🔥 */
+
+input:focus{
+    outline:none;
+    border:1px solid #00c6ff;
+    box-shadow:0 0 12px rgba(0,198,255,.6);
+}
+
+/* BUTTON */
+
+button{
+    width:100%;
+    padding:14px;
+
+    border:none;
+    border-radius:14px;
+
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+}
+
+/* LINK */
+
+p{
+    margin-top:15px;
+    color:#aaa;
+    text-align:center;
+}
+
+a{
+    color:#00c6ff;
+    text-decoration:none;
+    font-weight:600;
+}

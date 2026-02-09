@@ -1,0 +1,244 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#0b1220;
+  transition:.5s;
+  overflow:hidden;
+}
+
+/* LIGHT ON */
+body.light-on{
+  background: radial-gradient(circle at 50% 25%, rgba(255,215,100,.22), transparent 60%),
+              linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+}
+
+.scene{
+  width:min(980px,92vw);
+  display:grid;
+  grid-template-columns:1fr 340px;
+  gap:40px;
+  align-items:center;
+  position:relative;
+}
+
+/* LAMP */
+
+.lamp-area{
+  position:relative;
+  height:360px;
+  display:flex;
+  justify-content:center;
+}
+
+.lamp{
+  width:120px;
+  height:85px;
+  background:#111;
+  border-radius:55% 55% 40% 40%;
+  margin-top:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,.45);
+  position:relative;
+}
+
+.lamp::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  top:-18px;
+  width:10px;
+  height:18px;
+  background:#222;
+  border-radius:6px;
+}
+
+.lamp-glow{
+  position:absolute;
+  top:88px;
+  width:420px;
+  height:520px;
+  background: radial-gradient(circle at 50% 0%, rgba(255,215,100,.55), rgba(255,215,100,.15) 35%, transparent 70%);
+  filter:blur(6px);
+  opacity:0;
+  transition:.5s;
+}
+
+body.light-on .lamp{
+  background:#ffd54f;
+  box-shadow:0 0 35px rgba(255,215,100,.45),
+             0 0 90px rgba(255,215,100,.25);
+}
+
+body.light-on .lamp-glow{
+  opacity:1;
+}
+
+/* SWITCH */
+
+.switch{
+  position:absolute;
+  left:20px;
+  top:40px;
+  width:74px;
+  height:120px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:18px;
+  backdrop-filter:blur(12px);
+  cursor:pointer;
+  box-shadow:0 12px 30px rgba(0,0,0,.35);
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding-top:14px;
+}
+
+.toggle{
+  width:40px;
+  height:48px;
+  border-radius:14px;
+  background:linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,.05));
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:inset 0 2px 10px rgba(0,0,0,.25);
+  transition:.35s;
+}
+
+.switch.on .toggle{
+  transform:translateY(48px);
+}
+
+/* FORM */
+
+.form-box{
+  width:340px;
+  padding:32px;
+  border-radius:22px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(18px);
+  box-shadow:0 18px 45px rgba(0,0,0,.45);
+
+  opacity:0;
+  transform:translateY(30px);
+  pointer-events:none;
+  transition:.45s;
+}
+
+.form-box.active{
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto;
+}
+
+h2{
+  color:#fff;
+  font-size:24px;
+  margin-bottom:20px;
+}
+
+/* INPUT FIX */
+
+input{
+  width:100%;
+  padding:14px;
+  border:none;
+  outline:none;
+  border-radius:12px;
+  background:rgba(255,255,255,.12);
+  color:#fff;
+  margin-bottom:14px;
+  font-size:15px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+
+    border:none;
+    border-radius:12px;
+
+    background:rgba(255,255,255,0.15);
+
+    color:#ffffff; /* 🔥 ENG MUHIM */
+    font-size:16px;
+}
+
+/* 🔥 FOCUS EFFECT (premium) */
+input:focus{
+  border:1px solid #00c6ff;
+  box-shadow:0 0 12px rgba(0,198,255,.6);
+}
+
+/* BUTTON */
+
+button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:14px;
+  background:linear-gradient(45deg,#00c6ff,#0072ff);
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+  transition:.25s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+}
+
+/* LOGIN LINK */
+
+.login-link{
+  margin-top:14px;
+  color:#aaa;
+  text-align:center;
+}
+
+.login-link a{
+  color:#00c6ff;
+  text-decoration:none;
+  font-weight:600;
+}
+
+/* LOGOUT */
+
+.logout-btn{
+  position:absolute;
+  top:20px;
+  right:20px;
+  padding:10px 18px;
+  border-radius:12px;
+  text-decoration:none;
+  color:white;
+  background:linear-gradient(45deg,#ff416c,#ff4b2b);
+  font-weight:600;
+  transition:.3s;
+}
+
+.logout-btn:hover{
+  transform:scale(1.08);
+}
+
+/* MOBILE */
+
+@media(max-width:820px){
+  .scene{
+    grid-template-columns:1fr;
+    justify-items:center;
+  }
+
+  .switch{
+    left:12px;
+    top:12px;
+  }
+}

@@ -1,0 +1,211 @@
+/* RESET (JUDA MUHIM) */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* BODY */
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-family:'Segoe UI', sans-serif;
+
+    background:linear-gradient(135deg,#141e30,#243b55);
+}
+
+/* WRAPPER */
+
+.edit-wrapper{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* GLASS CARD */
+
+.edit-card{
+    width:400px;
+    padding:45px;
+    border-radius:25px;
+
+    backdrop-filter:blur(25px);
+    background:rgba(255,255,255,0.05);
+
+    box-shadow:
+        0 0 40px rgba(0,0,0,.6),
+        inset 0 0 10px rgba(255,255,255,.05);
+
+    display:flex;
+    flex-direction:column;
+
+    animation:fadeIn .6s ease;
+}
+
+/* SMOOTH APPEAR */
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* TITLE */
+
+.edit-card h1{
+    color:white;
+    text-align:center;
+    margin-bottom:25px;
+}
+
+/* LABEL */
+
+.edit-card label{
+    color:#bfc9d4;
+    margin-top:12px;
+    font-size:14px;
+}
+
+/* INPUT + SELECT */
+
+.edit-card input,
+.edit-card select{
+    width:100%;
+    padding:14px;
+    margin-top:6px;
+
+    border:none;
+    border-radius:12px;
+
+    background:rgba(255,255,255,0.08);
+    color:white;
+    font-size:15px;
+
+    transition:.3s;
+}
+
+/* OPTION FIX */
+
+.edit-card select option{
+    background:#0f172a;
+    color:white;
+}
+
+/* FOCUS EFFECT 🔥 */
+
+.edit-card input:focus,
+.edit-card select:focus{
+    outline:none;
+    border:1px solid #00c6ff;
+
+    box-shadow:0 0 15px rgba(0,198,255,.7);
+    background:rgba(255,255,255,0.12);
+}
+
+/* BUTTON GROUP */
+
+.btn-group{
+    display:flex;
+    gap:12px;
+    margin-top:30px;
+}
+
+/* BUTTON */
+
+.btn{
+    flex:1;
+    padding:14px;
+
+    border:none;
+    border-radius:14px;
+
+    color:white;
+    font-size:16px;
+
+    cursor:pointer;
+    text-align:center;
+    text-decoration:none;
+
+    transition:.3s;
+}
+
+/* SAVE BUTTON */
+
+.save{
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+}
+
+.save:hover{
+    transform:translateY(-3px);
+}
+
+/* CANCEL BUTTON */
+
+.cancel{
+    background:linear-gradient(45deg,#ff416c,#ff4b2b);
+}
+
+.cancel:hover{
+    transform:translateY(-3px);
+}
+/* =============================
+TABLET
+============================= */
+
+@media (max-width:768px){
+
+body{
+    padding:20px;
+}
+
+/* kartani kichraytiramiz */
+.edit-card{
+    width:100%;
+    padding:30px;
+}
+
+}
+/* =============================
+MOBILE
+============================= */
+
+@media (max-width:480px){
+
+/* kartani to‘liq ekran qilamiz */
+.edit-card{
+    width:100%;
+    padding:25px;
+    border-radius:18px;
+}
+
+/* title kichrayadi */
+.edit-card h1{
+    font-size:22px;
+}
+
+/* inputlar kattaroq — barmoq uchun */
+.edit-card input,
+.edit-card select{
+    padding:16px;
+}
+
+/* buttonlar ustma-ust */
+.btn-group{
+    flex-direction:column;
+}
+
+.btn{
+    width:100%;
+}
+
+}

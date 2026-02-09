@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="uz">
+<head>
+	  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register</title>
+
+  <link rel="stylesheet" href="{% static 'lamp_switch.css' %}">
+</head>
+<body>
+
+<div class="scene">
+
+    <!-- Lamp -->
+    <div class="lamp-area">
+        <div class="lamp"></div>
+        <div class="lamp-glow"></div>
+    </div>
+
+    <!-- Switch -->
+    <button class="switch" type="button" onclick="toggleRoom()">
+        <span class="toggle"></span>
+    </button>
+
+    <!-- FORM -->
+    <div class="form-box" id="formBox">
+
+        <form method="post">
+            {% csrf_token %}
+
+            <h2>Account yaratish</h2>
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Login yarating..."
+                required
+            >
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Parol yarating..."
+                required
+            >
+
+            <!-- TEGMADIM -->
+            <input
+                type="password"
+                name="password-repeat"
+                placeholder="Parolni takrorlang..."
+                required
+            >
+
+            <button type="submit">
+                Ro'yxatdan o'tish
+            </button>
+
+            <p class="login-link">
+                Akkount bormi?
+                <a href="{% url 'login' %}">Login</a>
+            </p>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+function toggleRoom(){
+    document.body.classList.toggle("light-on");
+    document.getElementById("formBox").classList.toggle("active");
+    document.querySelector(".switch").classList.toggle("on");
+}
+</script>
+
+</body>
+</html>
